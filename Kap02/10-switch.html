@@ -17,13 +17,31 @@
   </header>
   <main class="wrapper">
     <script>
+      const land = prompt("Bitte geben Sie ein Land ein:");
+      let stadt;
+
+      switch (land) {
+        case "Italien":
+          stadt = "Rom";
+          break;
+        case "England":
+          stadt = "London";
+          break;
+        case "Deutschland":
+          stadt = "Berlin";
+          break;
+        default:
+          stadt = "Unbekannt";
+      }
+
+      document.write(`Die Hauptstadt von ${land} ist ${stadt}.`);
 
 
-    /**
-     * ! Übungen
-     * ? Übungsaufgaben 1.3 u_if, 1.4 u_verknuepft
-     */
-  </script>
+      /**
+       * ! Übungen
+       * ? Übungsaufgaben 1.3 u_if, 1.4 u_verknuepft
+       */
+    </script>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
