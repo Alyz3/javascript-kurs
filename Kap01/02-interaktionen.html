@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
   <link rel="stylesheet" href="../css/kurs-navigation.css">
   <link rel="stylesheet" href="../css/style.min.css">
 </head>
+
 <body>
   <header class="site-header">
     <div class="wrapper">
@@ -17,10 +19,21 @@
   <main class="wrapper">
     <p>
       <script>
-      
+        let wahl = window.confirm("Sind Sie das erste Mal hier?");
+
+        if (wahl === true) {
+          alert("Sie haben die Frage mit OK beantwortet.");
+        } else {
+          alert("Sie haben die Frage mit Abbrechen beantwortet.");
+        }
+
+        const eingabe = prompt("Eingabe:\nBitte gib etwas ein!", "Hier");
+
+        document.write("Ihre Eingabe:<br>" + eingabe + "<br>Vielen Dank");
       </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
+
 </html>
