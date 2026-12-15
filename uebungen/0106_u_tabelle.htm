@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übung 1.6</title>
+  <style>
+    td {
+      background-color: lightgray;
+      padding: 7px;
+    }
+  </style>
+</head>
+
+<body>
+  <table>
+    <script>
+      for (let y = 0; y < 5; y++) {
+        document.write("<tr>");
+        for (let x = 0; x < 15; x++) {
+          document.write(`<td>${(1 + x) * (1 + y)}</td>`);
+        }
+        document.write("</tr>")
+      }
+    </script>
+
+  </table>
+</body>
+
+</html>
