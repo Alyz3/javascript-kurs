@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="utf-8">
   <title>do-while-Schleife</title>
@@ -7,6 +8,7 @@
   <link rel="stylesheet" href="../css/kurs-navigation.css">
   <link rel="stylesheet" href="../css/style.min.css">
 </head>
+
 <body>
   <header class="site-header">
     <div class="wrapper">
@@ -17,10 +19,16 @@
     <h2>Die do-while Schleife</h2>
     <p>
       <script>
-      
-    </script>
+        let i = 10;
+        let count = 0;
+
+        do {
+          document.write(`i: ${i++}; Durchlauf: #${++count}<br>`)
+        } while (i < 10);
+      </script>
     </p>
   </main>
   <script src="../js/kurs-navigation.js"></script>
 </body>
+
 </html>
