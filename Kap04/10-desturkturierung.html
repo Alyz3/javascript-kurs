@@ -25,91 +25,141 @@
       </p>
     </section>
     <script>
-    "use strict";
+      "use strict";
 
-    /*
-      Destrukturierung (Destructuring)
-      ================================
-      - Werte aus Arrays oder Objekten direkt in Variablen ziehen
-      - Spart Code und erhöht Lesbarkeit
-    */
+      /*
+        Destrukturierung (Destructuring)
+        ================================
+        - Werte aus Arrays oder Objekten direkt in Variablen ziehen
+        - Spart Code und erhöht Lesbarkeit
+      */
 
-    // ---------------------------
-    // 1. Array-Destrukturierung
-    // ---------------------------
-    console.log("\n***** 1. Array-Destrukturierung *****");
+      // ---------------------------
+      // 1. Array-Destrukturierung
+      // ---------------------------
+      console.log("\n***** 1. Array-Destrukturierung *****");
 
-    const rgb = [255, 128, 64];
+      const rgb = [255, 128, 64];
 
-    // klassisch
-    
+      // klassisch
 
-    /* mit Destrukturierung */
-    
-    
+      //const red = rgb[0];
+      //const green = rgb[1];
+      //const blue = rgb[2];
 
-    // Mit Überspringen von Werten
-    const user = ["Anna", "Müller", 32];
+      /* mit Destrukturierung */
+      const [red, green, blue] = rgb;
 
-    
-
-    // Mit Default-Werten
-    const coords = [10];
-
-    
-
-    // ---------------------------
-    // 2. Objekt-Destrukturierung
-    // ---------------------------
-    // console.log("\n***** 2. Objekt-Destrukturierung *****");
+      console.log(red, green, blue);
 
 
-    // klassisch
+      // Mit Überspringen von Werten
+      const user = ["Anna", "Müller", 32];
 
-    // Destrukturiert
-    const { title: name, price: cost } = product;
+      const [firstName, , age] = user;
 
-  
-
-    // Mit Default-Wert
-  
-    
-
-    // ---------------------------
-    // 3. Destrukturierung in Funktionsparametern
-    // ---------------------------
-    // console.log("\n***** 3. Destrukturierung in Funktionsparametern *****");
+      console.log(firstName, age);
 
 
+      // Mit Default-Werten
+      const coords = [10];
 
-    // ---------------------------
-    // 4. Kombination: Array + Objekt
-    // ---------------------------
-    // console.log("\n***** 4. Kombination: Array + Objekt *****");
+      const [x = 0, y = 0] = coords;
 
-    // Nur den ersten User ziehen
-    
+      console.log(x, y);
 
 
+      // ---------------------------
+      // 2. Objekt-Destrukturierung
+      // ---------------------------
+      console.log("\n***** 2. Objekt-Destrukturierung *****");
 
-    // ---------------------------
-    // 5. Typischer Praxisfall: Rückgabewerte
-    // ---------------------------
-    // console.log("\n***** 5. Typischer Praxisfall: Rückgabewerte *****");
+      const product = {
+        id: 101,
+        title: "Kletterseil",
+        price: 129.99,
+        inStock: true
+      };
 
-   
-    
+      // klassisch
+      const title = product.title;
+      const price = product.price;
 
-    // ---------------------------
-    // Merksätze
-    // ---------------------------
-    // • Array: Reihenfolge ist entscheidend
-    // • Objekt: Name der Eigenschaft ist entscheidend
-    // • Default-Werte verhindern undefined
-    // • Besonders nützlich bei Funktionsparametern
+      console.log(title, price);
 
 
-  </script>
+      // Destrukturiert
+      const { title: name, price: cost } = product;
+      console.log(name, cost);
+
+
+
+      // Mit Default-Wert
+      const { discount = 0 } = product;
+      console.log(discount);
+
+
+
+      // ---------------------------
+      // 3. Destrukturierung in Funktionsparametern
+      // ---------------------------
+      console.log("\n***** 3. Destrukturierung in Funktionsparametern *****");
+
+      function printProduct({ title, price, inStock }) {
+        console.log(`${title} -- ${price} € (${inStock ? "verfügbar" : "nicht verfügbar"})`);
+      }
+
+      printProduct(product);
+
+
+      // ---------------------------
+      // 4. Kombination: Array + Objekt
+      // ---------------------------
+      console.log("\n***** 4. Kombination: Array + Objekt *****");
+
+      // Nur den ersten User ziehen
+
+      const users = [
+        { id: 1, name: "Anna", role: "admin" },
+        { id: 2, name: "Ben", role: "user" },
+      ];
+
+      const [{ name: adminName }] = users;
+
+      console.log("Admin: ", adminName);
+
+
+      // ---------------------------
+      // 5. Typischer Praxisfall: Rückgabewerte
+      // ---------------------------
+      console.log("\n***** 5. Typischer Praxisfall: Rückgabewerte *****");
+
+
+      function getStats() {
+        return {
+          visits: 120,
+          sales: 7,
+          conversionRate: 0.058,
+        };
+      }
+
+      const { visits, conversionRate, sales } = getStats();
+
+      console.log(visits, sales, conversionRate);
+
+
+
+
+      // ---------------------------
+      // Merksätze
+      // ---------------------------
+      // • Array: Reihenfolge ist entscheidend
+      // • Objekt: Name der Eigenschaft ist entscheidend
+      // • Default-Werte verhindern undefined
+      // • Besonders nützlich bei Funktionsparametern
+
+
+    </script>
     <!--
       ! Übungen
       ? Kap04

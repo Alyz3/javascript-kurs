@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übung 1.8</title>
+</head>
+
+<body>
+  <script>
+
+    "use strict";
+
+    function summe_und_mittelwert(a, b, c) {
+      const summe = a + b + c;
+      const mittelwert = summe / 3;
+      return [summe, mittelwert]
+    }
+
+    const a = parseFloat(prompt("Gib die erste Zahl ein:"));
+    const b = parseFloat(prompt("Gib die zweite Zahl ein:"));
+    const c = parseFloat(prompt("Gib die dritte Zahl ein:"));
+
+    const [summe, mittelwert] = summe_und_mittelwert(a, b, c);
+    document.write("Summe aus ", a, ", ", b, " und ", c, " ist ", summe, "<br>");
+    document.write("Mittelwert aus ", a, ", ", b, " und ", c, " ist ", mittelwert);
+
+  </script>
+</body>
+
+</html>

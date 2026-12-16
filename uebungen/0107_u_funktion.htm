@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übung 1.7</title>
+</head>
+
+<body>
+  <script>
+
+    "use strict";
+
+    const mittelwert = (a, b, c) => {
+      return ((a + b + c) / 3);
+    }
+
+    const a = parseFloat(prompt("Gib die erste Zahl ein:"));
+    const b = parseFloat(prompt("Gib die zweite Zahl ein:"));
+    const c = parseFloat(prompt("Gib die dritte Zahl ein:"));
+
+    document.write("Mittelwert aus ", a, ", ", b, " und ", c, " ist ", mittelwert(a, b, c));
+
+  </script>
+</body>
+
+</html>
