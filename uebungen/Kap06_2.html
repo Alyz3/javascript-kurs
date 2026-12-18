@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übung 2: Zufallswerte verwenden</title>
+  <script>
+      function random() {
+        let rand = Math.floor(Math.random()*10);
+        return rand;
+      }
+  </script>
+</head>
+<body>
+  <script>
+    const spruch = {
+      1: "Spruch 1",
+      2: "Spruch 2",
+      3: "Spruch 3",
+      4: "Spruch 4",
+      5: "Spruch 5",
+      6: "Spruch 6",
+      7: "Spruch 7",
+      8: "Spruch 8",
+      9: "Spruch 9",
+      0: "Spruch 0"
+    }
+
+    let num = random();
+
+    document.write(spruch[num]);
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.10 Übungen</title>
+  <script>
+      function tausch(text) {
+            text = text.replace(/ä/g, "ae");
+            text = text.replace(/ö/g, "oe");
+            text = text.replace(/ü/g, "ue");
+            return text;
+      }
+  </script>
+</head>
+<body>
+  <script>
+    let text = "Dies ist ein Test, um zu sehen ob ä, ö und ü ausgetauscht werden: Er soll Abändern, völlig unabhängig von der Anzahl der zu überprüfenden Buchstaben<br>";
+
+    document.write(text);
+
+    let neu = tausch(text);
+
+    document.write(neu);
+  </script>
+</body>
+</html>

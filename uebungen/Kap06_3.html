@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <script>
+  </script>
+</head>
+<body>
+  <script>
+    function zeigeZeit() 
+ { 
+ //... die Uhrzeit wird ermittelt und in der Statuszeile ausgegeben 
+ setTimeout("zeigeZeit()", 1000); 
+ let zeit = new Date();
+ let jetzt = zeit.getHours() + ":" + zeit.getMinutes();
+ document.title = jetzt;
+ return zeit;
+} 
+zeigeZeit();
+
+  </script>
+</body>
+</html>
