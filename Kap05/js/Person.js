@@ -24,6 +24,6 @@ class Person {
   }
 
   toString() {
-    return "Name: " + this.name + ", Alter: " + this.alter + ", " + "Geschlecht: " + this.geschlecht;
+    return "Name: " + this.name + ", Alter: " + this.alter  + ", Geschlecht: " + this.geschlecht + ".";
   }
 }

@@ -1,28 +1,53 @@
 <!DOCTYPE html>
-<html lang="de">
+<html>
 
 <head>
   <meta charset="utf-8">
   <title>Objekt, Instanzen, Eigenschaften und Methoden</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../css/kurs-navigation.css">
-  <link rel="stylesheet" href="../css/style.min.css">
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="wrapper">
-      <h1>Objekt, Instanzen, Eigenschaften und Methoden</h1>
-    </div>
-  </header>
-  <main class="wrapper">
-    <p>
-      <script>
+  <script>
 
-    
-    
+class Raumschiff {
+
+  constructor( name,model,captain )  {
+    this.name = name;
+    this.model = model;
+    this.captain = captain;
+    this.entfernung = 0;
+  }
+
+  // Methoden
+  setEntfernung(lichtjahre) {
+    this.entfernung += lichtjahre;
+    return this.name + " ==> Aktuelle Reise: " + lichtjahre + " Lichtjahre --> Entfernung aktuell: " + this.entfernung + "Lichtjahre.";
+  }
+}
+
+class Person {
+  constructor( name, vorname, geschlecht, lebensform) {
+    this.name = name;
+    this.vorname = vorname;
+    this.geschlecht = geschlecht;
+    this.lebensform = lebensform;
+  }
+}
+
+const k1 = new Person("Kirk", "James Tiberius", "männlich", "Mensch");
+const k2 = new Person("Janeway", "Kathryn", "weiblich", "Mensch");
+
+
+const enterprise = new Raumschiff("U.S.S. Enterprise", "NCC-1701-D", k1);
+const voyager = new Raumschiff("U.S.S. Voyager", "NCC-74656", k2);
+
+console.log(enterprise.name, enterprise.model, "Kaptain: ", enterprise.captain);
+console.log(voyager.name, voyager.model, "Kaptain: ", voyager.captain.vorname, voyager.captain.name);
+
+console.log(enterprise.setEntfernung(10));
+console.log(voyager.setEntfernung(20));
+
+
+
   </script>
-    </p>
-  </main>
-  <script src="../js/kurs-navigation.js"></script>
 </body>

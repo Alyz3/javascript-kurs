@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="../css/style.min.css">
+</head>
+
+<body>
+  <p>
+    <script>
+
+    function Rechteck(x,y,b,h) {
+      this.x = x;
+      this.y = y;
+      this.b = b;
+      this.h = h;
+
+      this.verbeitern = function (breite) {
+       this.b += breite;
+      }
+
+      this.erhoehen = function (hoehe) {
+        this.h += hoehe;
+      }
+
+      this.skalieren = function (skal) {
+        this.h = this.h * skal;
+        this.b = this.b * skal;
+      }
+
+      this.verschieben = function (a,b) {
+        this.x = this.x + a;
+        this.y = this.y + b;
+      }
+    }
+
+      const rEins = new Rechteck(50, 10, 100, 200);
+      document.write(rEins + "<br>");
+      rEins.verbreitern(50);
+      document.write(rEins + "<br>");
+      rEins.erhoehen(20);
+      document.write(rEins + "<br>");
+      rEins.skalieren(1.5);
+      document.write(rEins + "<br>");
+      rEins.verschieben(20, 80);
+      document.write(rEins);
+
+    </script>
+  </p>
+</body>
+
+</html>

@@ -1,51 +1,49 @@
 <!DOCTYPE html>
-<html lang="de">
+<html>
 
 <head>
   <meta charset="utf-8">
   <title>Anweisungen und Operatoren für Objekte</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../css/kurs-navigation.css">
-  <link rel="stylesheet" href="../css/style.min.css">
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="wrapper">
-      <h1>Anweisungen und Operatoren für Objekte</h1>
-    </div>
-  </header>
-  <main class="wrapper">
-    <section class="content-box">
-      <h2>Hinweis</h2>
-      <p>
-        Öffne die Entwicklerwerkzeuge mit <strong>F12</strong> und wechsle in den Reiter
-        <strong>Konsole</strong>, um die Ausgabe zu sehen.
-      </p>
-    </section>
-    <script src="js/Kunde.js"></script>
-    <script>
+  
+  <script src="js/Kunde.js"></script>
+
+  <script>
     const kd = new Kunde("Meier", "Hans", 65, "männlich");  
 
     console.info("\n***** Kontrolle, ob die Eigenschaften existieren ***** ");
 
+    if(kd.name) {
+      console.info('Die Eigenschaft "name" im Objekt "kunde" existiert.')
+    }
+
+    
+    console.info("\n***** Objekteigenschaften auslesen mit \"for...in...\" ***** ");
+
+    for( laufvariable in kd) {
+      console.log(`Name: ${laufvariable}, Wert: ${kd[laufvariable]}`);
+      
+    }
 
 
-    // console.info("\n***** Objekteigenschaften auslesen mit \"for...in...\" ***** ");
+    console.info("\n***** Objekteigenschaften suchen mit \"in\" ***** ");
+
+    if( "alter" in kd ) {
+      console.info('Das Kunde-Objekt in der Konstanten "kd" besitzt die Eigenschaft "alter".');
+    }
 
 
-    // console.info("\n***** Objekteigenschaften suchen mit \"in\" ***** ");
+    console.info("\n***** Objetinstanz kontrollieren mit \"instanceof\" ***** ");
 
-
-
-    // console.info("\n***** Objetinstanz kontrollieren mit \"instanceof\" ***** ");
-
-
+    if( kd instanceof Kunde) {
+      console.info('"kd" ist eine Instanz von "Kunde".');
+    }
     
     
   </script>
-  </main>
-  <script src="../js/kurs-navigation.js"></script>
+
 </body>
 
 </html>

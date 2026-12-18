@@ -1,30 +1,45 @@
 <!DOCTYPE html>
-<html lang="de">
+<html>
 
 <head>
   <meta charset="utf-8">
   <title>Prototypen, Eigenschaften und Methoden</title>
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../css/kurs-navigation.css">
   <link rel="stylesheet" href="../css/style.min.css">
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="wrapper">
-      <h1>Prototypen, Eigenschaften und Methoden</h1>
-    </div>
-  </header>
-  <main class="wrapper">
-    <p>
-      <script>
+  <script>
 
+    // ältere Methode: Prototyping
+    // die Funktion wirkt gleichzeitig als Kontruktor
+    function Raumschiff(name,model) {
+      this.name = name;
+      this.model = model;
+      this.entfernung = 0; //Anfangsentfernung in Lichtjahren
+
+      this.entfernen = function (lichtjahre) {
+        this.entfernung += lichtjahre;
+        console.log(this.name, "ist jetzt", this.entfernung, "Lichtjahre entfernt");
+        
+        
+      }
+    }
+
+    const enterprise = new Raumschiff("Enterprise", "NCC-1701-D");
+    const voyager = new Raumschiff("Voyager", "NCC-74656");
+
+    console.log(enterprise.name, "Modell:", enterprise.model);
+    console.log(voyager.name, "Modell:", voyager.model);
+
+    enterprise.entfernen(5);
+    // voyager.entfernen(10);
+    enterprise.entfernen(5);
+    // voyager.entfernen(10);
+    enterprise.entfernen(5);
+    // voyager.entfernen(10);
     
     
   </script>
-    </p>
-  </main>
-  <script src="../js/kurs-navigation.js"></script>
 </body>
 
 </html>
